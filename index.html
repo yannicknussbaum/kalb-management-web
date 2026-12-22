@@ -27,8 +27,8 @@
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="images/logo-192.png">
 <link rel="apple-touch-icon" href="images/logo-180.png">
-<!-- Für Suchmaschinen und KI-Assistenten: was die Seite anbietet und von wem. Die häufigen Fragen sind
-     direkt im HTML ausgezeichnet (Microdata unten), damit ihr Text nur an einer Stelle steht. -->
+<!-- Für Suchmaschinen und KI-Assistenten: was die Seite anbietet und von wem. Die häufigen Fragen
+     sind in fragen.html direkt im HTML ausgezeichnet (Microdata). -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,6 +38,7 @@
       "@id": "https://kalb-management.de/#website",
       "url": "https://kalb-management.de/",
       "name": "Kälber Management",
+      "alternateName": ["Kalb Management", "kalb-management.de"],
       "inLanguage": "de",
       "publisher": { "@id": "https://kalb-management.de/#anbieter" }
     },
@@ -208,15 +209,19 @@
   .held-bild { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 20% 35%; } /* hochkant: Gesicht des Kalbs (Schnauze bis Ohrmarke) im Bild */
   .held::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(rgba(10, 30, 14, .5), transparent 18%, transparent 42%, rgba(19, 50, 25, .82) 68%, var(--stall));
+    background: linear-gradient(rgba(10, 30, 14, .82), rgba(10, 30, 14, .6) 8%, transparent 22%, transparent 42%, rgba(19, 50, 25, .82) 68%, var(--stall));
   }
   .held > .huelle { flex: 1; display: flex; flex-direction: column; width: 100%; }
   .held-text { margin-top: auto; padding-top: 32vh; text-shadow: 0 1px 12px rgba(0, 0, 0, .25); }
-  .kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-top: env(safe-area-inset-top); }
-  .marke { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 650; font-size: 1.0625rem; letter-spacing: -.01em; }
+  .kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 64px; padding-top: calc(8px + env(safe-area-inset-top)); }
+  .marke { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: #fff; text-decoration: none; font-weight: 650; font-size: 1.0625rem; letter-spacing: -.01em; }
   .marke svg { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
-  .kopf-link { color: var(--auf-stall-2); text-decoration: none; font-size: .9375rem; font-weight: 600; padding: 10px 0; }
-  .kopf-link:hover { color: #fff; }
+  /* Menü zu den Unterseiten: Google bildet daraus die Unterlinks. Gleiche Regeln in seiten.css */
+  .menue { display: flex; gap: clamp(12px, 2vw, 26px); }
+  .menue a { line-height: 44px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); text-decoration: none; font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+  .menue a:hover { text-decoration: underline; }
+  @media (max-width: 719px) { .menue { flex-basis: 100%; justify-content: space-between; } .menue .lang { display: none; } }
+  @media (max-width: 374px) { .menue { gap: 8px; } .menue a { font-size: .8125rem; } }
 
   .held-text h1 {
     font-size: clamp(2.375rem, 1.5rem + 4.4vw, 4.5rem);
@@ -533,6 +538,8 @@
 
   .fuss { padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--tinte-2); font-size: .875rem; }
   .fuss .huelle { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  .fuss .recht { display: flex; flex-wrap: wrap; gap: 4px 16px; flex-basis: 100%; }
+  .fuss .recht a { color: inherit; text-underline-offset: 2px; }
 
   /* ---------- Schwebender Knopf (nur schmal) ---------- */
   .schwebe {
@@ -573,8 +580,8 @@
   <img class="held-bild" src="kaelber.jpg" alt="Junges Kalb liegt im frischen Stroh" width="1920" height="1080" fetchpriority="high">
   <div class="huelle">
     <div class="kopf">
-      <a class="marke" href="#"><svg aria-hidden="true"><use href="#logo"/></svg>Kälber Management</a>
-      <a class="kopf-link" href="#kontakt">Kontakt</a>
+      <a class="marke" href="/"><svg aria-hidden="true"><use href="#logo"/></svg>Kälber Management</a>
+      <nav class="menue" aria-label="Seiten"><a href="funktionen.html">Funktionen</a><a href="preis.html">Preis</a><a href="fragen.html"><span class="lang">Häufige </span>Fragen</a><a href="anleitung.html">Anleitung</a><a href="kontakt.html">Kontakt</a></nav>
     </div>
 
     <div class="held-text">
@@ -693,6 +700,7 @@
       <div class="text">
         <h2 id="h-erinnern">Automatische Erinnerung an Absetzen und Umstallen.</h2>
         <p>Jeden Morgen erhältst du eine Mitteilung mit den Aufgaben des Tages.</p>
+        <p>Dazu kommen Kraftfutter, Behandlungspläne, Futterkosten und mehr: <a href="funktionen.html">Alle Funktionen ansehen</a></p>
       </div>
       <div class="beleg">
         <p class="notiz blau">Fr. 0612 absetzen?</p>
@@ -736,45 +744,25 @@
     </div>
   </section>
 
-  <!-- Microdata (FAQPage) statt einer Kopie im JSON-LD oben: der sichtbare Text ist zugleich die Auszeichnung -->
-  <section class="zeile" id="fragen" aria-labelledby="h-fragen" itemscope itemtype="https://schema.org/FAQPage">
+  <!-- Die drei wichtigsten Fragen; alle stehen samt Auszeichnung für Suchmaschinen in fragen.html -->
+  <section class="zeile" id="fragen" aria-labelledby="h-fragen">
     <div class="huelle zeile-raster">
       <div class="text">
         <h2 id="h-fragen">Häufige Fragen.</h2>
-        <p>Deine Frage ist nicht dabei? <a href="#kontakt">Sprich uns einfach an.</a></p>
+        <p>Mehr Antworten, etwa zu Handy und Daten: <a href="fragen.html">Alle häufigen Fragen</a></p>
       </div>
       <div class="fragen">
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Brauche ich einen Tränkeautomaten?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Nein. Die App ist für das Tränken von Hand gemacht, mit Vollmilch oder MAT, aus Eimer, Nuckeleimer oder Gruppentränke. Beim Rundgang zeigt sie Box für Box, wie viel Milch jedes Kalb bekommt, und du trägst ein, was gegeben wurde und was übrig blieb. Tränkt bei dir ein Automat einen Teil der Kälber, kennzeichnest du diese Boxen: Sie fallen dann aus dem Rundgang. Gesundheit, Aufgaben und Futterkosten hast du trotzdem für alle Kälber in der App.</p></div>
+        <details>
+          <summary>Brauche ich einen Tränkeautomaten?</summary>
+          <div><p>Nein. Die App ist für das Tränken von Hand gemacht, mit Vollmilch oder MAT, aus Eimer, Nuckeleimer oder Gruppentränke. Beim Rundgang zeigt sie Box für Box, wie viel Milch jedes Kalb bekommt, und du trägst ein, was gegeben wurde und was übrig blieb. Tränkt bei dir ein Automat einen Teil der Kälber, kennzeichnest du diese Boxen: Sie fallen dann aus dem Rundgang. Gesundheit, Aufgaben und Futterkosten hast du trotzdem für alle Kälber in der App.</p></div>
         </details>
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Was kostet die App?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">15&nbsp;€ im Monat, jährlich abgerechnet, also 180&nbsp;€ im Jahr, jeweils zzgl.&nbsp;MwSt. Alle Funktionen sind dabei. Weil jährlich abgerechnet wird, kannst du die App vorher 14 Tage kostenlos testen. Frag einfach bei uns an.</p></div>
+        <details>
+          <summary>Was kostet die App?</summary>
+          <div><p>15&nbsp;€ im Monat, jährlich abgerechnet, also 180&nbsp;€ im Jahr, jeweils zzgl.&nbsp;MwSt. Alle Funktionen sind dabei. Weil jährlich abgerechnet wird, kannst du die App vorher 14 Tage kostenlos testen. Frag einfach bei uns an.</p></div>
         </details>
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Welches Handy brauche ich?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Jedes iPhone oder Android-Handy reicht. Die App läuft im Browser und lässt sich wie eine normale App auf den Home-Bildschirm legen. Am Tablet oder PC funktioniert sie genauso.</p></div>
-        </details>
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Wo liegen meine Daten?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Auf einem Server in Europa. Auf Anfrage läuft die App auch auf einem kleinen Rechner direkt auf deinem Hof, dann bleiben die Daten bei dir. Alle Daten stecken in einer einzigen Datei. Die kannst du jederzeit selbst herunterladen und als Sicherung ablegen.</p></div>
-        </details>
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Kann ich die App auch von unterwegs nutzen?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Ja. Auf dem Server in Europa erreichst du sie überall, geschützt mit Passwort. Läuft die App auf einem Rechner auf deinem Hof, bekommt sie auf Wunsch ebenfalls einen geschützten Zugang über das Internet, sonst erreichst du sie im WLAN des Hofs.</p></div>
-        </details>
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Können mehrere Personen mit der App arbeiten?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Ja. Jeder nutzt sein eigenes Handy und sieht denselben Stand, auch die Vertretung im Urlaub. Mit einer PIN sperrst du die Einstellungen, damit nicht jeder die Futterkurven ändern kann.</p></div>
-        </details>
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Was kann die App außer der Milch?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Kraftfutter nach Futterkurve, Krankheiten und Behandlungspläne, Gewicht und Tageszunahme, Biestmilch, Umstallen in Einzel-, Paar- oder Gruppenhaltung, Futterkosten je Kalb und eine Monats- und Jahresbilanz.</p></div>
-        </details>
-        <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-          <summary itemprop="name">Kann ich die App vorher ausprobieren?</summary>
-          <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text">Ja, in der <a href="https://demo.kalb-management.de">Demo mit Beispieldaten</a>, ohne Anmeldung. Sie wird jede Stunde zurückgesetzt, du kannst also alles ausprobieren. Mit deinen eigenen Kälbern testest du die App auf Anfrage 14 Tage kostenlos. Gern zeigen wir sie dir auch persönlich.</p></div>
+        <details>
+          <summary>Kann ich die App vorher ausprobieren?</summary>
+          <div><p>Ja, in der <a href="https://demo.kalb-management.de">Demo mit Beispieldaten</a>, ohne Anmeldung. Sie wird jede Stunde zurückgesetzt, du kannst also alles ausprobieren. Mit deinen eigenen Kälbern testest du die App auf Anfrage 14 Tage kostenlos. Gern zeigen wir sie dir auch persönlich.</p></div>
         </details>
       </div>
     </div>
@@ -802,6 +790,7 @@
   <div class="huelle">
     <span>Kälber Management · ein Angebot von Yannick Nussbaum und Luca Schumacher</span>
     <span>Impressum: Yannick Nussbaum und Luca Schumacher, Hochstraße 270A, 4701 Kettenis, Belgien</span>
+    <nav class="recht" aria-label="Alle Seiten"><a href="/">Startseite</a><a href="funktionen.html">Funktionen</a><a href="preis.html">Preis</a><a href="fragen.html">Häufige Fragen</a><a href="anleitung.html">Bedienungsanleitung</a><a href="kontakt.html">Kontakt</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">Nutzungsbedingungen</a><a href="avv.html">Auftragsverarbeitung</a></nav>
   </div>
 </footer>
 

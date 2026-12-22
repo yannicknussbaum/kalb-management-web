@@ -60,6 +60,8 @@ services:
       - TZ=${ZEITZONE:-Europe/Brussels}
       - EXTRA_SAN_IPS=$IP
     restart: unless-stopped
+    logging:          # Docker-Logs höchstens 3 × 10 MB, sonst wachsen sie auf der SD-Karte endlos
+      options: { max-size: "10m", max-file: "3" }
 EOF
 
 cd "$DIR"

@@ -4,7 +4,11 @@
 
 ## Seiten
 
-- [Startseite](https://kalb-management.de/): Überblick, häufige Fragen, Kontakt
+- [Startseite](https://kalb-management.de/): Überblick
+- [Funktionen](https://kalb-management.de/funktionen.html): was die App kann
+- [Preis und Testphase](https://kalb-management.de/preis.html): Kosten, Leistungen, Laufzeit
+- [Häufige Fragen](https://kalb-management.de/fragen.html)
+- [Kontakt und Vorführung](https://kalb-management.de/kontakt.html)
 - [Bedienungsanleitung](https://kalb-management.de/anleitung.html): App einrichten und alle Funktionen nachschlagen
 - [Demo mit Beispieldaten](https://demo.kalb-management.de): ohne Anmeldung ausprobieren, wird jede Nacht zurückgesetzt
 

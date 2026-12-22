@@ -1,0 +1,74 @@
+/* Unterseiten der Landing Page (Funktionen, Preis, Häufige Fragen, Kontakt).
+   Farben und Schriftmaße wie in index.html; die Startseite behält ihr CSS inline, damit sie am
+   Messe-WLAN mit einer Anfrage weniger auskommt. */
+:root {
+  color-scheme: light dark;
+  --grund: #f6faf5; --flaeche: #ffffff; --tinte: #1a2e1a; --tinte-2: #46644a; --linie: #d6e4d2;
+  --gruen: #3d9e3d; --gruen-text: #2e7b2e; --stall: #1f4d24; --auf-stall-2: #cfe8cb;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --aussen: clamp(16px, 4vw, 40px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #0f150e; --flaeche: #1b241a; --tinte: #e7eee4; --tinte-2: #a6b8a2; --linie: #2b3829;
+    --gruen-text: #7fcf7a; --stall: #133219; --auf-stall-2: #b9dcb4;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 clamp(17px, 16px + .25vw, 19px)/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--gruen-text); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--gruen); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+.huelle { max-width: 1140px; margin: 0 auto; padding: 0 var(--aussen); }
+
+/* ---------- Kopf ---------- */
+.held { background: var(--stall); color: #fff; padding-bottom: clamp(40px, 6vw, 72px); }
+.kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 64px; padding-top: calc(8px + env(safe-area-inset-top)); }
+.marke { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: #fff; text-decoration: none; font-weight: 650; font-size: 1.0625rem; letter-spacing: -.01em; }
+.marke img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
+.menue { display: flex; gap: clamp(12px, 2vw, 26px); }
+.menue a { line-height: 44px; color: var(--auf-stall-2); text-decoration: none; font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+.menue a:hover { color: #fff; }
+.menue a[aria-current] { color: #fff; box-shadow: inset 0 -2px 0 currentColor; }
+@media (max-width: 719px) { .menue { flex-basis: 100%; justify-content: space-between; } .menue .lang { display: none; } }
+@media (max-width: 374px) { .menue { gap: 8px; } .menue a { font-size: .8125rem; } }
+.held h1 { margin-top: clamp(36px, 6vw, 72px); font-size: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; }
+.held .lead { margin-top: 16px; max-width: 36em; color: var(--auf-stall-2); font-size: clamp(1.0625rem, 1rem + .4vw, 1.3125rem); line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- Inhalt: Überschrift links, Text rechts ---------- */
+main { padding: clamp(24px, 4vw, 48px) 0 clamp(56px, 8vw, 96px); }
+.punkt { display: grid; gap: 10px; padding: clamp(28px, 4vw, 44px) 0; border-bottom: 1px solid var(--linie); }
+.punkt h2 { font-size: clamp(1.375rem, 1.2rem + .8vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
+.punkt p, .punkt ul { max-width: 38em; color: var(--tinte-2); text-wrap: pretty; }
+.punkt p + p, .punkt ul + p { margin-top: 12px; }
+.punkt ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.punkt .klein, .hinweis { font-size: .9375rem; }
+.hinweis { margin-top: 32px; max-width: 46em; color: var(--tinte-2); }
+.punkt .preis { font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; color: var(--tinte); }
+.punkt .preis small { font-size: .4em; font-weight: 600; letter-spacing: 0; color: var(--tinte-2); }
+@media (min-width: 900px) { .punkt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 56px; } }
+
+/* ---------- Häufige Fragen (natives <details>) ---------- */
+.fragen { max-width: 820px; }
+.fragen details { border-bottom: 1px solid var(--linie); }
+.fragen summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 14px 0; font-weight: 650; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.3; list-style: none; cursor: pointer; }
+.fragen summary::-webkit-details-marker { display: none; }
+.fragen summary::after { content: "+"; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--flaeche); color: var(--gruen-text); font-size: 1.5rem; font-weight: 400; line-height: 1; }
+.fragen details[open] summary::after { transform: rotate(45deg); }
+.fragen p { padding: 0 50px 22px 0; color: var(--tinte-2); text-wrap: pretty; }
+
+/* ---------- Knöpfe, Kontaktwege, Fuß ---------- */
+.aktion { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 600 1.0625rem/1 var(--sans); text-decoration: none; background: #2e7b2e; color: #fff; }
+.knopf-rand { background: transparent; color: var(--gruen-text); box-shadow: inset 0 0 0 2px currentColor; }
+@media (prefers-color-scheme: dark) { .knopf:not(.knopf-rand) { background: #3d9e3d; color: #0b1a0c; } }
+.wege { display: grid; gap: 10px; max-width: 480px; }
+.wege a { display: grid; align-content: center; min-height: 64px; padding: 8px 20px; border-radius: 16px; background: var(--flaeche); border: 1px solid var(--linie); color: var(--tinte); text-decoration: none; font-weight: 600; line-height: 1.25; }
+.wege a:hover { border-color: var(--gruen); }
+.wege small { font-weight: 400; font-size: .9375rem; color: var(--tinte-2); }
+.fuss { padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linie); color: var(--tinte-2); font-size: .875rem; }
+.fuss .huelle { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.fuss nav { display: flex; flex-wrap: wrap; gap: 4px 16px; flex-basis: 100%; }
+.fuss a { color: inherit; text-underline-offset: 2px; }
+@media (pointer: coarse) { .fuss nav a { display: inline-flex; align-items: center; min-height: 44px; } }

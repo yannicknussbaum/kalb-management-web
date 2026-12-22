@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kalb-management.de/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://kalb-management.de/kaelber.jpg</image:loc>
       <image:title>Junges Kalb liegt im frischen Stroh</image:title>
@@ -14,6 +14,22 @@
       <video:content_loc>https://kalb-management.de/spot.mp4</video:content_loc>
       <video:duration>30</video:duration>
     </video:video>
+  </url>
+  <url>
+    <loc>https://kalb-management.de/funktionen.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kalb-management.de/preis.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kalb-management.de/fragen.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kalb-management.de/kontakt.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://kalb-management.de/anleitung.html</loc>
